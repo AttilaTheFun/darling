@@ -104,6 +104,22 @@ void commpage_setup(bool _64bit)
 		*memsize = si.totalram * si.mem_unit;
 	}
 
+#if defined(__aarch64__)
+	if (_64bit)
+	{
+		// the read-only commpage: the same fields at the same offsets (the page shifts above all), at 0xFFFFF4000
+		*(uint16_t*)CGET(_COMM_PAGE_START_ADDRESS + 0x026) = 64; // cache line size
+		*(uint8_t*)CGET(_COMM_PAGE_START_ADDRESS + 0x02F) = 1;   // CPU clusters
+		void* ro = mmap((void*)0xFFFFF4000UL, 0x4000, PROT_READ|PROT_WRITE, MAP_PRIVATE|MAP_ANONYMOUS|MAP_FIXED_NOREPLACE, -1, 0);
+		if (ro == (void*)0xFFFFF4000UL)
+		{
+			memcpy(ro, commpage, length < 0x4000 ? length : 0x4000);
+			mprotect(ro, 0x4000, PROT_READ);
+		}
+		else
+			fprintf(stderr, "Cannot mmap the read-only commpage: %s\n", strerror(errno));
+	}
+#endif
 	// The commpage is only written here; guest code only reads it. Darling
 	// puts no routines in the text part of the area, so none of it is
 	// executable.

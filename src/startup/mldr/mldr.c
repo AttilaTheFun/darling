@@ -356,6 +356,70 @@ static const char* arm64_host_setup(struct load_results* lr)
 #endif
 static unsigned int inherited_nofile[2];
 static bool have_inherited_nofile = false;
+int mldr_load_high;
+
+#if defined(__aarch64__)
+// applehost (agent-sim's macos/): is this a program of Apple's macOS, in a root whose dyld cache is baked?
+static bool apple_userland_program(const char* path)
+{
+	uint8_t head[8 + 20 * 8];
+	int fd = open(path, O_RDONLY | O_CLOEXEC);
+	if (fd < 0)
+		return false;
+	ssize_t n = read(fd, head, sizeof(head));
+	close(fd);
+	if (n < 32)
+		return false;
+	bool arm64e = false;
+	uint32_t magic = ((uint32_t)head[0] << 24) | (head[1] << 16) | (head[2] << 8) | head[3];
+	if (magic == 0xcafebabe)
+	{
+		uint32_t count = ((uint32_t)head[4] << 24) | (head[5] << 16) | (head[6] << 8) | head[7];
+		for (uint32_t i = 0; i < count && 8 + (i + 1) * 20 <= (uint32_t)n; i++)
+		{
+			const uint8_t* a = head + 8 + i * 20;
+			uint32_t type = ((uint32_t)a[0] << 24) | (a[1] << 16) | (a[2] << 8) | a[3];
+			uint32_t subtype = ((uint32_t)a[4] << 24) | (a[5] << 16) | (a[6] << 8) | a[7];
+			if (type == 0x0100000c) // (any arm64 slice: see below)
+				arm64e = true;
+		}
+	}
+	else if (magic == 0xcffaedfe)
+	{
+		uint32_t type, subtype, filetype;
+		memcpy(&type, head + 4, 4);
+		memcpy(&subtype, head + 8, 4);
+		memcpy(&filetype, head + 12, 4);
+		// (arm64e, the system's own, or plain arm64, what everybody else's programs are: a Mac runs both on the
+		// arm64e cache, with Apple's dyld)
+		arm64e = type == 0x0100000c && filetype == 2 /* MH_EXECUTE */;
+	}
+	if (!arm64e)
+		return false;
+	// the root: the directory above the program that holds a baked cache
+	static char dir[4096], marker[4200];
+	strncpy(dir, path, sizeof(dir) - 1);
+	for (;;)
+	{
+		char* slash = strrchr(dir, '/');
+		if (slash == NULL || slash == dir)
+			return false;
+		*slash = '\0';
+		snprintf(marker, sizeof(marker), "%s/System/Library/dyld/baked/map.txt", dir);
+		if (access(marker, R_OK) == 0)
+			return true;
+	}
+}
+
+// Its DYLD_ variables are for Apple's dyld, not for Darling's (which loads applehost): out of Darling's dyld's sight,
+// in place (the strings' lengths and places stay: the stack is built from them as they lie). applehost puts them back.
+static void host_apple_program(struct load_results* lr)
+{
+	for (size_t i = 0; i < lr->envc; i++)
+		if (strncmp(lr->envp[i], "DYLD_", 5) == 0)
+			lr->envp[i][0] = 'd';
+}
+#endif
 
 int main(int argc, char** argv, char** envp)
 {
@@ -426,6 +490,19 @@ int main(int argc, char** argv, char** envp)
 
 #ifdef __i386__
 	load(filename, CPU_TYPE_X86, false, argv, &mldr_load_results); // accept i386 only
+#elif defined(__aarch64__)
+	if (apple_userland_program(filename))
+	{
+		// filename stays the program's (executable_path, which applehost reads); applehost is what is loaded
+		host_apple_program(&mldr_load_results);
+		load(INSTALL_PREFIX "/libexec/darling/usr/libexec/darling/applehost", 0, false, argv, &mldr_load_results);
+	}
+	else
+	{
+		// (started by one of Apple's programs: its system call filter is on this process already)
+		mldr_load_high = prctl(PR_GET_SECCOMP, 0, 0, 0, 0) == 2;
+		load(filename, 0, false, argv, &mldr_load_results);
+	}
 #else
 	load(filename, 0, false, argv, &mldr_load_results);
 #endif
@@ -1049,7 +1126,9 @@ static void setup_space(struct load_results* lr, bool is_64_bit) {
 	// Using the default stack top would cause the stack to be placed just above the commpage
 	// and would collide with it eventually.
 	// Instead, we manually allocate a new stack below the commpage.
-#if __x86_64__ || __aarch64__
+#if __aarch64__
+	lr->stack_top = 0xFFFFF4000UL; // below the read-only commpage
+#elif __x86_64__
 	lr->stack_top = commpage_address(true);
 #elif __i386__
 	lr->stack_top = commpage_address(false);
