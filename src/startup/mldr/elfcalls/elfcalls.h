@@ -72,6 +72,13 @@ struct elf_calls
 	int (*dserver_process_lifetime_pipe_refresh)(void);
 	void (*dserver_close_process_lifetime_pipe)(int fd);
 
+	// x86Sim (2026-11-13): first thing in a fork's child (sys_fork, before guard_table_postfork_child closes the
+	// parent's descriptors through mldr's socket bitmap): mldr's locks as fresh ones. The fork is the raw syscall
+	// (glibc's fork() needs glibc's thread pointer, which Darling threads do not keep: Darling hung at boot with it),
+	// so a lock another thread of the parent held at the fork stayed held in the child: launchd_sim's spawn
+	// children hung in socket_bitmap_put (a boot stuck black, every process idle).
+	void (*postfork_child)(void);
+
 	// fork() through the host libc; returns the child's PID, 0 in the child,
 	// or a negative Linux errno
 	int (*native_fork)(void);
@@ -79,6 +86,8 @@ struct elf_calls
 	// The Darwin RLIMIT_NOFILE soft and hard limits passed on by the Darling
 	// process that exec'd this one. Returns 0 and fills limits, or -1 if
 	// there are none (the Linux limit applies).
+	// (x86Sim: after postfork_child, which keeps the offset it had: a running container's older libsystem_kernel
+	// with a newer mldr still finds it)
 	int (*inherited_nofile_limit)(unsigned int limits[2]);
 };
 

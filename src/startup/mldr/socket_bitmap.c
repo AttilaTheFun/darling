@@ -1,7 +1,7 @@
 /*
 This file is part of Darling.
 
-Copyright (C) 2017 Lubos Dolezel
+Copyright (C) 2026 Lubos Dolezel
 
 Darling is free software: you can redistribute it and/or modify
 it under the terms of the GNU General Public License as published by
@@ -43,27 +43,32 @@ int socket_bitmap_get(socket_bitmap_t* bitmap) {
 			limit.rlim_cur = 1024;
 		}
 
+		// x86Sim (2026-11-13): the whole bitmap at once (one bit per descriptor; calloc'd pages stay untouched
+		// until used) and never reallocated or freed after: a fork's child closes the parent's descriptors through
+		// socket_bitmap_put (guard_table_postfork_child) and the realloc that shrank the bitmap waited forever for a
+		// glibc malloc arena lock another thread of the parent held at the fork (launchd_sim's spawn children hung:
+		// a boot stuck black, every process idle; the raw fork syscall runs none of glibc's fork handling).
+		// x86Sim (Idle 1): from at most 16384 down (Darwin's OPEN_MAX is 10240). The kernel sizes a process's
+		// descriptor table to its highest descriptor, and with the slots at the top of the host's 524288 limit every
+		// process had a 4 MB table (8 bytes a slot, vmalloc, charged to the device's cgroup: ~190 MB on an idle
+		// iPhone, invisible in PSS). A guest that opens more than that still gets its descriptors (a slot in use is
+		// never handed out or replaced).
+		if (limit.rlim_cur > 16384)
+			limit.rlim_cur = 16384;
 		bitmap->highest = limit.rlim_cur - 1;
+	}
+	if (!bitmap->bits) {
+		bitmap->bits = calloc(((size_t)bitmap->highest + 1 + 7) / 8, 1);
+		if (!bitmap->bits) {
+			goto out;
+		}
 	}
 
 	if (bitmap->next_index >= bitmap->bit_length) {
-		// we need to grow the bitmap
-
-		if ((bitmap->bit_length % 8) == 0) {
-			// we need to allocate an additional byte
-
-			void* ptr = realloc(bitmap->bits, (bitmap->bit_length / 8) + 1);
-			if (!ptr) {
-				goto out;
-			}
-
-			bitmap->bits = ptr;
-
-			bitmap->bits[bitmap->bit_length / 8] = 0;
-		} else {
-			// we just need to increment the bit length
+		// grow the bitmap (within its allocation)
+		if (bitmap->bit_length > (size_t)bitmap->highest) {
+			goto out; // every descriptor number is in use
 		}
-
 		++bitmap->bit_length;
 	}
 
@@ -147,20 +152,9 @@ void socket_bitmap_put(socket_bitmap_t* bitmap, int socket) {
 			--bitmap->bit_length;
 		}
 
-		new_byte_size = (bitmap->bit_length + 7) / 8;
-
-		if (new_byte_size == 0) {
-			free(bitmap->bits);
-			bitmap->bits = NULL;
-		} else if (old_byte_size != new_byte_size) {
-			// we can free one or more bytes from the bitmap
-			void* ptr = realloc(bitmap->bits, new_byte_size);
-			if (!ptr) {
-				goto out;
-			}
-
-			bitmap->bits = ptr;
-		}
+		// x86Sim: the allocation stays (see socket_bitmap_get)
+		(void)old_byte_size;
+		(void)new_byte_size;
 	}
 
 out:
@@ -199,7 +193,7 @@ int socket_bitmap_place(socket_bitmap_t* bitmap, int fd) {
 };
 
 void socket_bitmap_fork_prepare(socket_bitmap_t* bitmap) {
-	// Serialize with realloc and bitmap updates before taking the fork snapshot.
+	// Serialize with bitmap updates before taking the fork snapshot.
 	pthread_mutex_lock(&bitmap->mutex);
 }
 
@@ -208,6 +202,8 @@ void socket_bitmap_fork_parent(socket_bitmap_t* bitmap) {
 }
 
 void socket_bitmap_fork_child(socket_bitmap_t* bitmap) {
-	// The forking thread owns the inherited lock; do not reinitialize live state.
-	pthread_mutex_unlock(&bitmap->mutex);
+	// x86Sim: a fresh mutex rather than an unlock. This also runs as elfcalls' postfork_child after the raw fork
+	// syscall (sys_fork), where no prepare step took the lock and another thread of the parent may have held it.
+	// The bitmap itself is never reallocated (see socket_bitmap_get), so there is no allocator state to repair.
+	pthread_mutex_init(&bitmap->mutex, NULL);
 }
