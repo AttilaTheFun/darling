@@ -1,3 +1,4 @@
+#include <sys/random.h>
 /*
  * This file is part of Darling.
  * Copyright (C) 2021 Darling developers
@@ -42,6 +43,9 @@
 #define __user
 
 #define EXECUTABLE_PATH "executable_path="
+// stack_guard, malloc_entropy, executable_cdhash, executable_boothash (see setup_stack)
+#define MLDR_EXEC_KEYS 4
+#define MLDR_EXEC_KEY_SIZE 64
 
 #define __put_user(value, pointer) ({ \
 		__typeof__(value) _tmpval = (value); \
@@ -65,14 +69,14 @@ void elfcalls_make(struct elf_calls* calls);
 // C library has no registered rseq area. dyld uses it for the CPU number reads
 // of a macOS shared cache.
 #define MLDR_RSEQ_CPU_KEY "darling_rseq_cpu_offset="
-#define MLDR_APPLEP_COUNT 7
+#define MLDR_APPLEP_COUNT 11
 #define MLDR_TSD_SLOT_SIZE (sizeof(MLDR_TSD_SLOT_KEY) + 2 * sizeof(unsigned long))
 #define MLDR_ELFCALLS_SIZE_SIZE (sizeof(MLDR_ELFCALLS_SIZE_KEY) + 2 * sizeof(size_t))
 #define MLDR_RSEQ_CPU_SIZE (sizeof(MLDR_RSEQ_CPU_KEY) + 2 * sizeof(unsigned long))
 uintptr_t __darling_arm64_tsd_slot_offset(void);
 bool __darling_arm64_rseq_cpu_offset(intptr_t* offset);
 #else
-#define MLDR_APPLEP_COUNT 4
+#define MLDR_APPLEP_COUNT 8
 #define MLDR_TSD_SLOT_SIZE 0
 #define MLDR_ELFCALLS_SIZE_SIZE 0
 #define MLDR_RSEQ_CPU_SIZE 0
@@ -106,10 +110,29 @@ void FUNCTION_NAME(const char* filepath, struct load_results* lr)
 	intptr_t rseq_cpu_offset = 0;
 #endif
 	char __user* applep_contents[MLDR_APPLEP_COUNT];
+	// XNU's per-exec keys (kern_exec.c exec_add_apple_strings): random here, as XNU's are per boot or per exec
+	char exec_keys[MLDR_EXEC_KEYS][MLDR_EXEC_KEY_SIZE];
+	char __user* exec_keys_user[MLDR_EXEC_KEYS];
 
 #define user_long_count(_val) (((_val) + (sizeof(user_long_t) - 1)) / sizeof(user_long_t))
 
 	elfcalls_make(&_elfcalls);
+
+	{
+		uint64_t r[2 + 2 + 5 + 5];
+		if (getrandom(r, sizeof(r), 0) != sizeof(r))
+			memset(r, 0, sizeof(r));
+		// stack_guard must hold a zero byte (it stops string overflows), as XNU's
+		snprintf(exec_keys[0], MLDR_EXEC_KEY_SIZE, "stack_guard=0x%llx", (unsigned long long)(r[0] & ~0xffULL));
+		snprintf(exec_keys[1], MLDR_EXEC_KEY_SIZE, "malloc_entropy=0x%llx,0x%llx", (unsigned long long)r[2], (unsigned long long)r[3]);
+		// 20 bytes in hex (SHA-1's length), as XNU writes both
+		const unsigned char* cd = (const unsigned char*)&r[4];
+		const unsigned char* boot = (const unsigned char*)&r[9];
+		char* q = exec_keys[2] + snprintf(exec_keys[2], MLDR_EXEC_KEY_SIZE, "executable_cdhash=");
+		for (int i = 0; i < 20; i++) q += snprintf(q, 3, "%02x", cd[i]);
+		q = exec_keys[3] + snprintf(exec_keys[3], MLDR_EXEC_KEY_SIZE, "executable_boothash=");
+		for (int i = 0; i < 20; i++) q += snprintf(q, 3, "%02x", boot[i]);
+	}
 
 	// Produce executable_path=... for applep
 	executable_buf[sizeof(executable_buf) - 1] = '\0';
@@ -153,7 +176,7 @@ void FUNCTION_NAME(const char* filepath, struct load_results* lr)
 	// `envc`-count pointers for env vars (+1 for NULL)
 	// `sizeof(applep_contents) / sizeof(*applep_contents)`-count pointers for applep arguments (already includes NULL)
 	// space for exepath, kernfd, and elfcalls
-	sp -= 1 + 1 + (lr->argc + 1) + (lr->envc + 1) + (sizeof(applep_contents) / sizeof(*applep_contents)) + user_long_count(exepath_len + sizeof(EXECUTABLE_PATH) + sizeof(kernfd) + sizeof(elfcalls) + MLDR_TSD_SLOT_SIZE + MLDR_ELFCALLS_SIZE_SIZE + MLDR_RSEQ_CPU_SIZE);
+	sp -= 1 + 1 + (lr->argc + 1) + (lr->envc + 1) + (sizeof(applep_contents) / sizeof(*applep_contents)) + user_long_count(exepath_len + sizeof(EXECUTABLE_PATH) + sizeof(kernfd) + sizeof(elfcalls) + MLDR_TSD_SLOT_SIZE + MLDR_ELFCALLS_SIZE_SIZE + MLDR_RSEQ_CPU_SIZE + MLDR_EXEC_KEYS * MLDR_EXEC_KEY_SIZE);
 
 	exepath_user = (char __user*) lr->stack_top - exepath_len - sizeof(EXECUTABLE_PATH);
 	memcpy(exepath_user, EXECUTABLE_PATH, sizeof(EXECUTABLE_PATH)-1);
@@ -191,16 +214,34 @@ void FUNCTION_NAME(const char* filepath, struct load_results* lr)
 	}
 #endif
 
+	{
+#if defined(__aarch64__)
+		char __user* bottom = elfcalls_size_user - MLDR_RSEQ_CPU_SIZE;
+#else
+		char __user* bottom = elfcalls_user;
+#endif
+		for (int i = 0; i < MLDR_EXEC_KEYS; i++) {
+			bottom -= MLDR_EXEC_KEY_SIZE;
+			exec_keys_user[i] = bottom;
+			memcpy(bottom, exec_keys[i], MLDR_EXEC_KEY_SIZE);
+		}
+	}
+
 	applep_contents[0] = exepath_user;
 	applep_contents[1] = kernfd_user;
 	applep_contents[2] = elfcalls_user;
 #if defined(__aarch64__)
 	applep_contents[3] = tsd_slot_user;
 	applep_contents[4] = elfcalls_size_user;
-	applep_contents[5] = rseq_cpu_user;
-	applep_contents[6] = NULL;
+	for (int i = 0; i < MLDR_EXEC_KEYS; i++)
+		applep_contents[5 + i] = exec_keys_user[i];
+	// last: rseq_cpu_user may be NULL, which ends the list
+	applep_contents[5 + MLDR_EXEC_KEYS] = rseq_cpu_user;
+	applep_contents[6 + MLDR_EXEC_KEYS] = NULL;
 #else
-	applep_contents[3] = NULL;
+	for (int i = 0; i < MLDR_EXEC_KEYS; i++)
+		applep_contents[3 + i] = exec_keys_user[i];
+	applep_contents[3 + MLDR_EXEC_KEYS] = NULL;
 #endif
 
 	lr->stack_top = (unsigned long) sp;

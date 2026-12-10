@@ -1,493 +1,493 @@
 [submodule "src/external/libdispatch"]
 	path = src/external/libdispatch
-	url = https://github.com/x86sim/darling-libdispatch.git
+	url = ../darling-libdispatch.git
 [submodule "src/external/libcxx"]
 	path = src/external/libcxx
-	url = https://github.com/x86sim/darling-libcxx.git
+	url = ../darling-libcxx.git
 [submodule "src/external/libcxxabi"]
 	path = src/external/libcxxabi
-	url = https://github.com/x86sim/darling-libcxxabi.git
+	url = ../darling-libcxxabi.git
 [submodule "src/external/libkqueue"]
 	path = src/external/libkqueue
-	url = git@github.com:x86sim/darling-libkqueue.git
+	url = ../darling-libkqueue.git
 [submodule "src/external/zlib"]
 	path = src/external/zlib
-	url = https://github.com/x86sim/darling-zlib.git
+	url = ../darling-zlib.git
 [submodule "src/external/bzip2"]
 	path = src/external/bzip2
-	url = https://github.com/x86sim/darling-bzip2.git
+	url = ../darling-bzip2.git
 [submodule "src/external/libxml2"]
 	path = src/external/libxml2
-	url = https://github.com/x86sim/darling-libxml2.git
+	url = ../darling-libxml2.git
 [submodule "src/external/compiler-rt"]
 	path = src/external/compiler-rt
-	url = https://github.com/x86sim/darling-compiler-rt.git
+	url = ../darling-compiler-rt.git
 [submodule "src/external/foundation"]
 	path = src/external/foundation
-	url = https://github.com/x86sim/darling-foundation.git
+	url = ../darling-foundation.git
 [submodule "src/external/corefoundation"]
 	path = src/external/corefoundation
-	url = https://github.com/x86sim/darling-corefoundation.git
+	url = ../darling-corefoundation.git
 [submodule "src/external/icu"]
 	path = src/external/icu
-	url = https://github.com/x86sim/darling-icu.git
+	url = ../darling-icu.git
 [submodule "src/external/libxslt"]
 	path = src/external/libxslt
-	url = https://github.com/x86sim/darling-libxslt.git
+	url = ../darling-libxslt.git
 [submodule "src/external/openssl"]
 	path = src/external/openssl
-	url = https://github.com/x86sim/darling-openssl.git
+	url = ../darling-openssl.git
 [submodule "src/external/curl"]
 	path = src/external/curl
-	url = https://github.com/x86sim/darling-curl.git
+	url = ../darling-curl.git
 [submodule "src/external/shell_cmds"]
 	path = src/external/shell_cmds
-	url = https://github.com/x86sim/darling-shell_cmds.git
+	url = ../darling-shell_cmds.git
 [submodule "src/external/file_cmds"]
 	path = src/external/file_cmds
-	url = https://github.com/x86sim/darling-file_cmds.git
+	url = ../darling-file_cmds.git
 [submodule "src/external/bash"]
 	path = src/external/bash
-	url = https://github.com/x86sim/darling-bash.git
+	url = ../darling-bash.git
 [submodule "src/external/darling-dmg"]
 	path = src/external/darling-dmg
-	url = https://github.com/x86sim/darling-dmg.git
+	url = ../darling-dmg.git
 [submodule "src/external/bomutils"]
 	path = src/external/bomutils
-	url = https://github.com/x86sim/bomutils.git
+	url = ../bomutils.git
 [submodule "src/external/installer"]
 	path = src/external/installer
-	url = https://github.com/x86sim/darling-installer.git
+	url = ../darling-installer.git
 [submodule "src/external/liblzma"]
 	path = src/external/liblzma
-	url = https://github.com/x86sim/darling-liblzma.git
+	url = ../darling-liblzma.git
 [submodule "src/external/cfnetwork"]
 	path = src/external/cfnetwork
-	url = https://github.com/x86sim/darling-cfnetwork.git
+	url = ../darling-cfnetwork.git
 [submodule "src/external/text_cmds"]
 	path = src/external/text_cmds
-	url = https://github.com/x86sim/darling-text_cmds.git
+	url = ../darling-text_cmds.git
 [submodule "src/external/less"]
 	path = src/external/less
-	url = https://github.com/x86sim/darling-less.git
+	url = ../darling-less.git
 [submodule "src/external/grep"]
 	path = src/external/grep
-	url = https://github.com/x86sim/darling-grep.git
+	url = ../darling-grep.git
 [submodule "src/external/pcre"]
 	path = src/external/pcre
-	url = https://github.com/x86sim/darling-pcre.git
+	url = ../darling-pcre.git
 [submodule "src/external/awk"]
 	path = src/external/awk
-	url = https://github.com/x86sim/darling-awk.git
+	url = ../darling-awk.git
 [submodule "src/external/adv_cmds"]
 	path = src/external/adv_cmds
-	url = https://github.com/x86sim/darling-adv_cmds.git
+	url = ../darling-adv_cmds.git
 [submodule "src/external/nano"]
 	path = src/external/nano
-	url = https://github.com/x86sim/darling-nano.git
+	url = ../darling-nano.git
 [submodule "src/external/zip"]
 	path = src/external/zip
-	url = https://github.com/x86sim/darling-zip.git
+	url = ../darling-zip.git
 [submodule "src/external/python"]
 	path = src/external/python
-	url = https://github.com/x86sim/darling-python.git
+	url = ../darling-python.git
 [submodule "src/external/expat"]
 	path = src/external/expat
-	url = https://github.com/x86sim/darling-expat.git
+	url = ../darling-expat.git
 [submodule "src/external/sqlite"]
 	path = src/external/sqlite
-	url = git@github.com:x86sim/darling-sqlite.git
+	url = ../darling-sqlite.git
 [submodule "src/external/libauto"]
 	path = src/external/libauto
-	url = https://github.com/x86sim/darling-libauto.git
+	url = ../darling-libauto.git
 [submodule "src/external/coretls"]
 	path = src/external/coretls
-	url = https://github.com/x86sim/darling-coretls.git
+	url = ../darling-coretls.git
 [submodule "src/external/security"]
 	path = src/external/security
-	url = https://github.com/x86sim/darling-security.git
+	url = ../darling-security.git
 [submodule "src/external/libxpc"]
 	path = src/external/libxpc
-	url = https://github.com/x86sim/darling-libxpc.git
+	url = ../darling-libxpc.git
 [submodule "src/external/gnutar"]
 	path = src/external/gnutar
-	url = https://github.com/x86sim/darling-gnutar.git
+	url = ../darling-gnutar.git
 [submodule "src/external/gpatch"]
 	path = src/external/gpatch
-	url = https://github.com/x86sim/darling-gpatch.git
+	url = ../darling-gpatch.git
 [submodule "src/external/gnudiff"]
 	path = src/external/gnudiff
-	url = https://github.com/x86sim/darling-gnudiff.git
+	url = ../darling-gnudiff.git
 [submodule "src/external/apr"]
 	path = src/external/apr
-	url = https://github.com/x86sim/darling-apr.git
+	url = ../darling-apr.git
 [submodule "src/external/libarchive"]
 	path = src/external/libarchive
-	url = https://github.com/x86sim/darling-libarchive.git
+	url = ../darling-libarchive.git
 [submodule "src/external/file"]
 	path = src/external/file
-	url = https://github.com/x86sim/darling-file.git
+	url = ../darling-file.git
 [submodule "src/external/corecrypto"]
 	path = src/external/corecrypto
-	url = https://github.com/x86sim/darling-corecrypto.git
+	url = ../darling-corecrypto.git
 [submodule "src/external/ruby"]
 	path = src/external/ruby
-	url = https://github.com/x86sim/darling-ruby.git
+	url = ../darling-ruby.git
 [submodule "src/external/commoncrypto"]
 	path = src/external/commoncrypto
-	url = https://github.com/x86sim/darling-commoncrypto.git
+	url = ../darling-commoncrypto.git
 [submodule "src/external/man"]
 	path = src/external/man
-	url = https://github.com/x86sim/darling-man.git
+	url = ../darling-man.git
 [submodule "src/external/groff"]
 	path = src/external/groff
-	url = https://github.com/x86sim/darling-groff.git
+	url = ../darling-groff.git
 [submodule "src/external/openssh"]
 	path = src/external/openssh
-	url = https://github.com/x86sim/darling-openssh.git
+	url = ../darling-openssh.git
 [submodule "src/external/network_cmds"]
 	path = src/external/network_cmds
-	url = https://github.com/x86sim/darling-network_cmds.git
+	url = ../darling-network_cmds.git
 [submodule "src/external/bc"]
 	path = src/external/bc
-	url = https://github.com/x86sim/darling-bc.git
+	url = ../darling-bc.git
 [submodule "src/external/openssl_certificates"]
 	path = src/external/openssl_certificates
-	url = https://github.com/x86sim/darling-openssl_certificates.git
+	url = ../darling-openssl_certificates.git
 [submodule "src/external/IOKitUser"]
 	path = src/external/IOKitUser
-	url = https://github.com/x86sim/darling-iokituser.git
+	url = ../darling-iokituser.git
 [submodule "src/external/IOStorageFamily"]
 	path = src/external/IOStorageFamily
-	url = https://github.com/x86sim/darling-iostoragefamily.git
+	url = ../darling-iostoragefamily.git
 [submodule "src/external/openpam"]
 	path = src/external/openpam
-	url = https://github.com/x86sim/darling-openpam.git
+	url = ../darling-openpam.git
 [submodule "src/external/top"]
 	path = src/external/top
-	url = https://github.com/x86sim/darling-top.git
+	url = ../darling-top.git
 [submodule "src/external/perl"]
 	path = src/external/perl
-	url = https://github.com/x86sim/darling-perl.git
+	url = ../darling-perl.git
 [submodule "src/external/cctools-port"]
 	path = src/external/cctools-port
-	url = https://github.com/x86sim/cctools-port.git
+	url = ../cctools-port.git
 [submodule "src/external/objc4"]
 	path = src/external/objc4
-	url = git@github.com:x86sim/darling-objc4.git
+	url = ../darling-objc4.git
 [submodule "src/external/libplatform"]
 	path = src/external/libplatform
-	url = git@github.com:x86sim/darling-libplatform.git
+	url = ../darling-libplatform.git
 [submodule "src/external/libpthread"]
 	path = src/external/libpthread
-	url = git@github.com:x86sim/darling-libpthread.git
+	url = ../darling-libpthread.git
 [submodule "src/external/syslog"]
 	path = src/external/syslog
-	url = https://github.com/x86sim/darling-syslog.git
+	url = ../darling-syslog.git
 [submodule "src/external/libclosure"]
 	path = src/external/libclosure
-	url = https://github.com/x86sim/darling-libclosure.git
+	url = ../darling-libclosure.git
 [submodule "src/external/configd"]
 	path = src/external/configd
-	url = https://github.com/x86sim/darling-configd.git
+	url = ../darling-configd.git
 [submodule "src/external/IONetworkingFamily"]
 	path = src/external/IONetworkingFamily
-	url = https://github.com/x86sim/darling-IONetworkingFamily.git
+	url = ../darling-IONetworkingFamily.git
 [submodule "src/external/tcsh"]
 	path = src/external/tcsh
-	url = https://github.com/x86sim/darling-tcsh.git
+	url = ../darling-tcsh.git
 [submodule "src/external/system_cmds"]
 	path = src/external/system_cmds
-	url = https://github.com/x86sim/darling-system_cmds.git
+	url = ../darling-system_cmds.git
 [submodule "src/external/zsh"]
 	path = src/external/zsh
-	url = https://github.com/x86sim/darling-zsh.git
+	url = ../darling-zsh.git
 [submodule "src/external/mail_cmds"]
 	path = src/external/mail_cmds
-	url = https://github.com/x86sim/darling-mail_cmds.git
+	url = ../darling-mail_cmds.git
 [submodule "src/external/screen"]
 	path = src/external/screen
-	url = https://github.com/x86sim/darling-screen.git
+	url = ../darling-screen.git
 [submodule "src/external/doc_cmds"]
 	path = src/external/doc_cmds
-	url = https://github.com/x86sim/darling-doc_cmds.git
+	url = ../darling-doc_cmds.git
 [submodule "src/external/basic_cmds"]
 	path = src/external/basic_cmds
-	url = https://github.com/x86sim/darling-basic_cmds.git
+	url = ../darling-basic_cmds.git
 [submodule "src/external/misc_cmds"]
 	path = src/external/misc_cmds
-	url = https://github.com/x86sim/darling-misc_cmds.git
+	url = ../darling-misc_cmds.git
 [submodule "src/external/patch_cmds"]
 	path = src/external/patch_cmds
-	url = https://github.com/x86sim/darling-patch_cmds.git
+	url = ../darling-patch_cmds.git
 [submodule "src/external/DSTools"]
 	path = src/external/DSTools
-	url = https://github.com/x86sim/darling-DSTools.git
+	url = ../darling-DSTools.git
 [submodule "src/external/DirectoryService"]
 	path = src/external/DirectoryService
-	url = https://github.com/x86sim/darling-DirectoryService.git
+	url = ../darling-DirectoryService.git
 [submodule "src/external/TextEdit"]
 	path = src/external/TextEdit
-	url = https://github.com/x86sim/darling-TextEdit.git
+	url = ../darling-TextEdit.git
 [submodule "src/external/Console"]
 	path = src/external/Console
-	url = https://github.com/x86sim/darling-Console.git
+	url = ../darling-Console.git
 [submodule "src/external/bsm"]
 	path = src/external/bsm
-	url = https://github.com/x86sim/darling-bsm.git
+	url = ../darling-bsm.git
 [submodule "src/external/Heimdal"]
 	path = src/external/Heimdal
-	url = https://github.com/x86sim/darling-Heimdal.git
+	url = ../darling-Heimdal.git
 [submodule "src/external/cocotron"]
 	path = src/external/cocotron
-	url = https://github.com/x86sim/darling-cocotron.git
+	url = ../darling-cocotron.git
 [submodule "src/external/libtelnet"]
 	path = src/external/libtelnet
-	url = https://github.com/x86sim/darling-libtelnet.git
+	url = ../darling-libtelnet.git
 [submodule "src/external/remote_cmds"]
 	path = src/external/remote_cmds
-	url = https://github.com/x86sim/darling-remote_cmds.git
+	url = ../darling-remote_cmds.git
 [submodule "src/external/SmartCardServices"]
 	path = src/external/SmartCardServices
-	url = https://github.com/x86sim/darling-SmartCardServices.git
+	url = ../darling-SmartCardServices.git
 [submodule "src/external/vim"]
 	path = src/external/vim
-	url = https://github.com/x86sim/darling-vim.git
+	url = ../darling-vim.git
 [submodule "src/external/cctools"]
 	path = src/external/cctools
-	url = https://github.com/x86sim/darling-cctools.git
+	url = ../darling-cctools.git
 [submodule "src/external/python_modules"]
 	path = src/external/python_modules
-	url = https://github.com/x86sim/darling-python_modules.git
+	url = ../darling-python_modules.git
 [submodule "src/external/files"]
 	path = src/external/files
-	url = https://github.com/x86sim/darling-files.git
+	url = ../darling-files.git
 [submodule "src/external/crontabs"]
 	path = src/external/crontabs
-	url = https://github.com/x86sim/darling-crontabs.git
+	url = ../darling-crontabs.git
 [submodule "src/external/WTF"]
 	path = src/external/WTF
-	url = https://github.com/x86sim/darling-WTF.git
+	url = ../darling-WTF.git
 	branch = master
 [submodule "src/external/WebCore"]
 	path = src/external/WebCore
-	url = https://github.com/x86sim/darling-WebCore.git
+	url = ../darling-WebCore.git
 	branch = master
 [submodule "src/external/JavaScriptCore"]
 	path = src/external/JavaScriptCore
-	url = https://github.com/x86sim/darling-JavaScriptCore.git
+	url = ../darling-JavaScriptCore.git
 	branch = master
 [submodule "src/external/bmalloc"]
 	path = src/external/bmalloc
-	url = https://github.com/x86sim/darling-bmalloc.git
+	url = ../darling-bmalloc.git
 	branch = master
 [submodule "src/external/dtrace"]
 	path = src/external/dtrace
-	url = https://github.com/x86sim/darling-dtrace.git
+	url = ../darling-dtrace.git
 	branch = master
 [submodule "src/external/xcbuild"]
 	path = src/external/xcbuild
-	url = https://github.com/x86sim/xcbuild.git
+	url = ../xcbuild.git
 [submodule "src/external/bind9"]
 	path = src/external/bind9
-	url = https://github.com/x86sim/darling-bind9.git
+	url = ../darling-bind9.git
 [submodule "src/external/SecurityTokend"]
 	path = src/external/SecurityTokend
-	url = https://github.com/x86sim/darling-SecurityTokend.git
+	url = ../darling-SecurityTokend.git
 [submodule "src/external/lzfse"]
 	path = src/external/lzfse
-	url = https://github.com/x86sim/lzfse.git
+	url = ../lzfse.git
 [submodule "src/external/OpenDirectory"]
 	path = src/external/OpenDirectory
-	url = https://github.com/x86sim/darling-opendirectory.git
+	url = ../darling-opendirectory.git
 [submodule "src/external/iokitd"]
 	path = src/external/iokitd
-	url = git@github.com:x86sim/darling-iokitd.git
+	url = ../darling-iokitd.git
 [submodule "src/external/OpenAL"]
 	path = src/external/OpenAL
-	url = https://github.com/x86sim/darling-openal.git
+	url = ../darling-openal.git
 [submodule "src/external/usertemplate"]
 	path = src/external/usertemplate
-	url = https://github.com/x86sim/darling-usertemplate.git
+	url = ../darling-usertemplate.git
 [submodule "src/external/libtrace"]
 	path = src/external/libtrace
-	url = https://github.com/x86sim/darling-libtrace.git
+	url = ../darling-libtrace.git
 [submodule "src/external/rsync"]
 	path = src/external/rsync
-	url = https://github.com/x86sim/darling-rsync.git
+	url = ../darling-rsync.git
 [submodule "src/external/cups"]
 	path = src/external/cups
-	url = https://github.com/x86sim/darling-cups.git
+	url = ../darling-cups.git
 [submodule "src/external/libffi"]
 	path = src/external/libffi
-	url = https://github.com/x86sim/darling-libffi.git
+	url = ../darling-libffi.git
 [submodule "src/external/dbuskit"]
 	path = src/external/dbuskit
-	url = https://github.com/x86sim/darling-dbuskit.git
+	url = ../darling-dbuskit.git
 [submodule "src/external/IOKitTools"]
 	path = src/external/IOKitTools
-	url = https://github.com/x86sim/darling-IOKitTools.git
+	url = ../darling-IOKitTools.git
 [submodule "src/external/fmdb"]
 	path = src/external/fmdb
-	url = https://github.com/x86sim/fmdb.git
+	url = ../fmdb.git
 [submodule "src/external/swift"]
 	path = src/external/swift
-	url = https://github.com/x86sim/darling-swift.git
+	url = ../darling-swift.git
 [submodule "src/external/glut"]
 	path = src/external/glut
-	url = https://github.com/x86sim/darling-glut.git
+	url = ../darling-glut.git
 [submodule "src/external/energytrace"]
 	path = src/external/energytrace
-	url = https://github.com/x86sim/darling-energytrace.git
+	url = ../darling-energytrace.git
 [submodule "src/external/nghttp2"]
 	path = src/external/nghttp2
-	url = https://github.com/x86sim/darling-nghttp2.git
+	url = ../darling-nghttp2.git
 [submodule "src/external/libressl-2.2.9"]
 	path = src/external/libressl-2.2.9
-	url = https://github.com/x86sim/darling-libressl.git
+	url = ../darling-libressl.git
 	branch = v2.2.9
 [submodule "src/external/libressl-2.5.5"]
 	path = src/external/libressl-2.5.5
-	url = https://github.com/x86sim/darling-libressl.git
+	url = ../darling-libressl.git
 	branch = v2.5.5
 [submodule "src/external/libressl-2.6.5"]
 	path = src/external/libressl-2.6.5
-	url = https://github.com/x86sim/darling-libressl.git
+	url = ../darling-libressl.git
 	branch = v2.6.5
 [submodule "src/external/libressl-2.8.3"]
 	path = src/external/libressl-2.8.3
-	url = https://github.com/x86sim/darling-libressl.git
+	url = ../darling-libressl.git
 	branch = v2.8.3
 [submodule "src/external/libressl-3.3.6"]
 	path = src/external/libressl-3.3.6
-	url = https://github.com/x86sim/darling-libressl.git
+	url = ../darling-libressl.git
 	branch = v3.3.6
 [submodule "src/external/OpenLDAP"]
 	path = src/external/OpenLDAP
-	url = https://github.com/x86sim/darling-openldap.git
+	url = ../darling-openldap.git
 [submodule "src/external/passwordserver_sasl"]
 	path = src/external/passwordserver_sasl
-	url = https://github.com/x86sim/darling-passwordserver_sasl.git
+	url = ../darling-passwordserver_sasl.git
 [submodule "src/external/MITKerberosShim"]
 	path = src/external/MITKerberosShim
-	url = https://github.com/x86sim/darling-MITKerberosShim.git
+	url = ../darling-MITKerberosShim.git
 [submodule "src/external/mDNSResponder"]
 	path = src/external/mDNSResponder
-	url = https://github.com/x86sim/darling-mDNSResponder.git
+	url = ../darling-mDNSResponder.git
 [submodule "src/external/BerkeleyDB"]
 	path = src/external/BerkeleyDB
-	url = https://github.com/x86sim/darling-BerkeleyDB.git
+	url = ../darling-BerkeleyDB.git
 [submodule "src/external/libnetwork"]
 	path = src/external/libnetwork
-	url = https://github.com/x86sim/darling-libnetwork.git
+	url = ../darling-libnetwork.git
 [submodule "src/external/openjdk"]
 	path = src/external/openjdk
-	url = https://github.com/x86sim/openjdk.git
+	url = ../openjdk.git
 [submodule "src/external/pyobjc"]
 	path = src/external/pyobjc
-	url = https://github.com/x86sim/darling-pyobjc.git
+	url = ../darling-pyobjc.git
 [submodule "src/external/darlingserver"]
 	path = src/external/darlingserver
-	url = git@github.com:x86sim/darlingserver.git
+	url = ../darlingserver.git
 [submodule "src/external/libmalloc"]
 	path = src/external/libmalloc
-	url = https://github.com/x86sim/darling-libmalloc.git
+	url = ../darling-libmalloc.git
 [submodule "src/external/libc"]
 	path = src/external/libc
-	url = https://github.com/x86sim/darling-Libc.git
+	url = ../darling-Libc.git
 [submodule "src/external/libsystem"]
 	path = src/external/libsystem
-	url = https://github.com/x86sim/darling-Libsystem.git
+	url = ../darling-Libsystem.git
 [submodule "src/external/dyld"]
 	path = src/external/dyld
-	url = git@github.com:x86sim/darling-dyld.git
+	url = ../darling-dyld.git
 [submodule "src/external/AvailabilityVersions"]
 	path = src/external/AvailabilityVersions
-	url = https://github.com/x86sim/darling-AvailabilityVersions
+	url = ../darling-AvailabilityVersions
 [submodule "src/external/libnotify"]
 	path = src/external/libnotify
-	url = https://github.com/x86sim/darling-Libnotify.git
+	url = ../darling-Libnotify.git
 [submodule "src/external/csu"]
 	path = src/external/csu
-	url = https://github.com/x86sim/darling-Csu.git
+	url = ../darling-Csu.git
 [submodule "src/external/Libinfo"]
 	path = src/external/Libinfo
-	url = https://github.com/x86sim/darling-Libinfo.git
+	url = ../darling-Libinfo.git
 [submodule "src/external/librpcsvc"]
 	path = src/external/librpcsvc
-	url = https://github.com/x86sim/darling-librpcsvc.git
+	url = ../darling-librpcsvc.git
 [submodule "src/external/architecture"]
 	path = src/external/architecture
-	url = https://github.com/x86sim/darling-architecture
+	url = ../darling-architecture
 [submodule "src/external/bootstrap_cmds"]
 	path = src/external/bootstrap_cmds
-	url = https://github.com/x86sim/darling-bootstrap_cmds.git
+	url = ../darling-bootstrap_cmds.git
 [submodule "src/external/copyfile"]
 	path = src/external/copyfile
-	url = https://github.com/x86sim/darling-copyfile.git
+	url = ../darling-copyfile.git
 [submodule "src/external/keymgr"]
 	path = src/external/keymgr
-	url = https://github.com/x86sim/darling-keymgr.git
+	url = ../darling-keymgr.git
 [submodule "src/external/libedit"]
 	path = src/external/libedit
-	url = https://github.com/x86sim/darling-libedit.git
+	url = ../darling-libedit.git
 [submodule "src/external/libiconv"]
 	path = src/external/libiconv
-	url = https://github.com/x86sim/darling-libiconv.git
+	url = ../darling-libiconv.git
 [submodule "src/external/libresolv"]
 	path = src/external/libresolv
-	url = https://github.com/x86sim/darling-libresolv.git
+	url = ../darling-libresolv.git
 [submodule "src/external/libstdcxx"]
 	path = src/external/libstdcxx
-	url = https://github.com/x86sim/darling-libstdcxx.git
+	url = ../darling-libstdcxx.git
 [submodule "src/external/libunwind"]
 	path = src/external/libunwind
-	url = git@github.com:x86sim/darling-libunwind.git
+	url = ../darling-libunwind.git
 [submodule "src/external/libutil"]
 	path = src/external/libutil
-	url = https://github.com/x86sim/darling-libutil.git
+	url = ../darling-libutil.git
 [submodule "src/external/ncurses"]
 	path = src/external/ncurses
-	url = https://github.com/x86sim/darling-ncurses.git
+	url = ../darling-ncurses.git
 [submodule "src/external/netcat"]
 	path = src/external/netcat
-	url = https://github.com/x86sim/darling-netcat.git
+	url = ../darling-netcat.git
 [submodule "src/external/removefile"]
 	path = src/external/removefile
-	url = https://github.com/x86sim/darling-removefile.git
+	url = ../darling-removefile.git
 [submodule "src/external/xar"]
 	path = src/external/xar
-	url = https://github.com/x86sim/darling-xar.git
+	url = ../darling-xar.git
 [submodule "src/external/metal"]
 	path = src/external/metal
-	url = https://github.com/x86sim/darling-metal.git
+	url = ../darling-metal.git
 [submodule "src/external/xnu"]
 	path = src/external/xnu
-	url = git@github.com:x86sim/darling-xnu.git
+	url = ../darling-xnu.git
 [submodule "src/external/libpcap"]
 	path = src/external/libpcap
-	url = https://github.com/x86sim/darling-libpcap.git
+	url = ../darling-libpcap.git
 [submodule "src/external/stanford-srp"]
 	path = src/external/stanford-srp
-	url = https://github.com/x86sim/stanford-srp.git
+	url = ../stanford-srp.git
 [submodule "src/external/OpenCombine"]
 	path = src/external/OpenCombine
-	url = https://github.com/x86sim/OpenCombine.git
+	url = ../OpenCombine.git
 [submodule "src/external/swift-foundation"]
 	path = src/external/swift-foundation
-	url = https://github.com/x86sim/swift-foundation.git
+	url = ../swift-foundation.git
 	branch = release/6.3
 [submodule "src/external/swift-crypto"]
 	path = src/external/swift-crypto
-	url = https://github.com/x86sim/swift-crypto.git
+	url = ../swift-crypto.git
 	branch = release/5.1
 [submodule "src/external/swift-cmark"]
 	path = src/external/swift-cmark
-	url = https://github.com/x86sim/swift-cmark.git
+	url = ../swift-cmark.git
 	branch = release/6.3
 [submodule "src/external/openal-soft"]
 	path = src/external/openal-soft
-	url = https://github.com/x86sim/openal-soft.git
+	url = ../openal-soft.git
 	branch = v1.20
 [submodule "src/external/lsof"]
 	path = src/external/lsof
