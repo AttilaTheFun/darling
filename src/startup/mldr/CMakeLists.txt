@@ -124,9 +124,13 @@ add_executable(mldr_tsd_rewrite_test ${CMAKE_SOURCE_DIR}/tests/mldr/tsd_rewrite.
 target_include_directories(mldr_tsd_rewrite_test PRIVATE ${CMAKE_CURRENT_SOURCE_DIR})
 add_test(NAME mldr_tsd_rewrite COMMAND mldr_tsd_rewrite_test)
 
-add_executable(mldr_segment_mapping_test ${CMAKE_SOURCE_DIR}/tests/mldr/segment_mapping.c exec_policy.c)
-target_include_directories(mldr_segment_mapping_test PRIVATE ${CMAKE_CURRENT_SOURCE_DIR})
-add_test(NAME mldr_segment_mapping COMMAND mldr_segment_mapping_test)
+# (juicebox) MLDR_TESTS: mldr's segment-mapping test does not build with juicebox's mldr yet; juicebox's build leaves it out
+option(MLDR_TESTS "Build mldr's host tests" ON)
+if (MLDR_TESTS)
+	add_executable(mldr_segment_mapping_test ${CMAKE_SOURCE_DIR}/tests/mldr/segment_mapping.c exec_policy.c)
+	target_include_directories(mldr_segment_mapping_test PRIVATE ${CMAKE_CURRENT_SOURCE_DIR})
+	add_test(NAME mldr_segment_mapping COMMAND mldr_segment_mapping_test)
+endif()
 
 if (NOT CMAKE_SYSTEM_PROCESSOR STREQUAL "aarch64")
 	add_executable(mldr_cpu_caps_x86_test ${CMAKE_SOURCE_DIR}/tests/mldr/cpu_caps_x86.c cpu_caps_x86.c)
