@@ -290,6 +290,8 @@ if (Python3_Interpreter_FOUND)
 		COMMAND sh ${CMAKE_SOURCE_DIR}/tests/headers/target-conditionals.sh ${CMAKE_SOURCE_DIR})
 endif()
 
+# Host-side unit tests, run with ctest from the build directory
+
 if (DEBIAN_PACKAGING)
 	set(COMPONENTS_DEFAULT "all")
 else()
