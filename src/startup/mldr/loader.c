@@ -336,6 +336,11 @@ void FUNCTION_NAME(int fd, bool expect_dylinker, struct load_results* lr)
 			mmap_hint = (void*)next_low_addr;
 			managed_slot = 1;
 		}
+		extern int mldr_load_high;
+		if (mldr_load_high && header.filetype == MH_EXECUTE) {
+			mmap_hint = (void*)0x460000000000ULL;
+			managed_slot = 1;
+		}
 #endif
 		/* When the slot is ours, reserve exactly where we asked. A bare hint lets
 		 * the kernel return a different address, which leaves the slot allocator
@@ -606,7 +611,9 @@ no_slide:
 					exit(1);
 				}
 
-				load(path, header.cputype, true, NULL, lr);
+				// Darling's dyld, from Darling's own tree: the root's /usr/lib/dyld may be Apple's (applehost maps that one)
+				path = (char*) INSTALL_PREFIX "/libexec/darling/usr/lib/dyld";
+				load(path, CPU_TYPE_ARM64 == header.cputype ? header.cputype : header.cputype, true, NULL, lr);
 
 				break;
 			}

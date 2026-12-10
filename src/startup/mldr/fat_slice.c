@@ -52,6 +52,13 @@ int mldr_fat_is_magic(const uint8_t* bytes4)
 	return classify(bytes4, &big, &wide);
 }
 
+// arm64e (2) first, then the plain subtypes (0, 1), then any other
+static int mldr_subtype_rank(uint32_t subtype)
+{
+	subtype &= 0xffffff;
+	return subtype == 2 ? 3 : subtype <= 1 ? 2 : 1;
+}
+
 enum mldr_fat_result mldr_fat_select(const uint8_t* data, size_t len, uint64_t file_size,
 		const uint32_t prefs[4], uint32_t forced, uint32_t native, uint32_t fallback,
 		struct mldr_fat_slice* out)
@@ -116,7 +123,8 @@ enum mldr_fat_result mldr_fat_select(const uint8_t* data, size_t len, uint64_t f
 
 		if (native != 0 && s.cputype == native)
 		{
-			native_best = s;
+			if (!have_native || mldr_subtype_rank(s.cpusubtype) >= mldr_subtype_rank(native_best.cpusubtype))
+				native_best = s;
 			have_native = 1;
 		}
 		else if (fallback != 0 && s.cputype == fallback && !have_fallback)

@@ -16,6 +16,9 @@ if (NOT DEFINED libsimple_linux_added)
 	target_compile_definitions(libsimple_darlingserver PRIVATE
 		LIBSIMPLE_LINUX=1
 	)
+	if (JUICEBOX_TSAN) # (juicebox: darlingserver's ThreadSanitizer build)
+		target_compile_options(libsimple_darlingserver PRIVATE -fsanitize=thread -g)
+	endif()
 else()
 	add_darling_static_library(libsimple_darling
 		FAT

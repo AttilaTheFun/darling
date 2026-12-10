@@ -1,3 +1,5 @@
+#include <stddef.h>
+#include <time.h>
 #include "commpage.h"
 #include <sys/mman.h>
 #include <stdio.h>
@@ -29,6 +31,33 @@ static const char* SIGNATURE64 = "commpage 64-bit";
 static uint64_t get_cpu_caps(void);
 
 #define CGET(p) (commpage + ((p)-_COMM_PAGE_START_ADDRESS))
+
+#include <sched.h>
+
+// (juicebox) the processors this container may use: those the process may run on (boot.sh holds a boot to as many
+// as its cgroup's share)
+
+static unsigned int usable_cpus(void)
+{
+	static unsigned int cached;
+	if (cached)
+		return cached;
+	unsigned long mask[16] = { 0 };
+	unsigned int count = 0;
+	// (one more than the highest processor's number: see above)
+	if (sched_getaffinity(0, sizeof(mask), (void*) mask) == 0)
+		for (unsigned int i = 0; i < 16; i++)
+			if (mask[i])
+				count = i * 8 * (unsigned int) sizeof(long) + 8 * (unsigned int) sizeof(long) - (unsigned int) __builtin_clzl(mask[i]);
+	if (count == 0)
+		count = (unsigned int) sysconf(_SC_NPROCESSORS_ONLN);
+	if (count == 0)
+		count = 1;
+	if (count > 255)
+		count = 255;
+	cached = count;
+	return count;
+}
 
 void commpage_setup(bool _64bit)
 {
@@ -68,10 +97,10 @@ void commpage_setup(bool _64bit)
 	*version = _COMM_PAGE_THIS_VERSION;
 
 	ncpus = (uint8_t*)CGET(_COMM_PAGE_NCPUS);
-	*ncpus = sysconf(_SC_NPROCESSORS_CONF);
+	*ncpus = usable_cpus();
 
 	nactivecpus = (uint8_t*)CGET(_COMM_PAGE_ACTIVE_CPUS);
-	*nactivecpus = sysconf(_SC_NPROCESSORS_ONLN);
+	*nactivecpus = usable_cpus();
 
 	// Better imprecise information than no information
 	physcpus = (uint8_t*)CGET(_COMM_PAGE_PHYSICAL_CPUS);
@@ -104,6 +133,54 @@ void commpage_setup(bool _64bit)
 		*memsize = si.totalram * si.mem_unit;
 	}
 
+#if defined(__aarch64__)
+	if (_64bit)
+	{
+		// the user timebase: mach_absolute_time is the counter plus this offset, with no call
+		uint64_t frequency;
+		__asm__ volatile("mrs %0, cntfrq_el0" : "=r"(frequency));
+		if (frequency == 24000000)
+		{
+			uint64_t narrowest = ~0ull, offset = 0;
+			for (int i = 0; i < 4; i++)
+			{
+				struct timespec now;
+				uint64_t before, after;
+				__asm__ volatile("isb; mrs %0, cntvct_el0" : "=r"(before));
+				clock_gettime(CLOCK_MONOTONIC, &now);
+				__asm__ volatile("isb; mrs %0, cntvct_el0" : "=r"(after));
+				if (after - before < narrowest)
+				{
+					narrowest = after - before;
+					uint64_t ns = (uint64_t) now.tv_sec * 1000000000ull + (uint64_t) now.tv_nsec;
+					offset = (uint64_t) ((unsigned __int128) ns * 3 / 125) - (before + (after - before) / 2);
+				}
+			}
+			*(uint64_t*)CGET(_COMM_PAGE_START_ADDRESS + 0x088) = offset; // _COMM_PAGE_TIMEBASE_OFFSET
+			*(uint8_t*)CGET(_COMM_PAGE_START_ADDRESS + 0x090) = 1;       // _COMM_PAGE_USER_TIMEBASE: USER_TIMEBASE_SPEC
+		}
+		{
+			extern const ptrdiff_t __rseq_offset;
+			extern const unsigned int __rseq_size;
+			if (__rseq_size >= 20)
+			{
+				*(int64_t*)CGET(_COMM_PAGE_START_ADDRESS + 0xFE0) = __rseq_offset;
+				*(uint64_t*)CGET(_COMM_PAGE_START_ADDRESS + 0xFE8) = 0x7273657120757063ull; // "cpu qesr"
+			}
+		}
+		// the read-only commpage: the same fields at the same offsets (the page shifts above all), at 0xFFFFF4000
+		*(uint16_t*)CGET(_COMM_PAGE_START_ADDRESS + 0x026) = 64; // cache line size
+		*(uint8_t*)CGET(_COMM_PAGE_START_ADDRESS + 0x02F) = 1;   // CPU clusters
+		void* ro = mmap((void*)0xFFFFF4000UL, 0x4000, PROT_READ|PROT_WRITE, MAP_PRIVATE|MAP_ANONYMOUS|MAP_FIXED_NOREPLACE, -1, 0);
+		if (ro == (void*)0xFFFFF4000UL)
+		{
+			memcpy(ro, commpage, length < 0x4000 ? length : 0x4000);
+			mprotect(ro, 0x4000, PROT_READ);
+		}
+		else
+			fprintf(stderr, "Cannot mmap the read-only commpage: %s\n", strerror(errno));
+	}
+#endif
 	// The commpage is only written here; guest code only reads it. Darling
 	// puts no routines in the text part of the area, so none of it is
 	// executable.

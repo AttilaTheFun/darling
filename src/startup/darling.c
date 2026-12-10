@@ -1766,6 +1766,9 @@ int checkPrefixDir()
 			fprintf(stderr, "%s is a file. Remove the file.\n", prefix);
 			exit(1);
 		}
+		// a prefix over another root: whatever is there is its writable layer
+		if (getenv("DARLING_LOWER_PATH") != NULL)
+			return 1;
 		// Inspect the user-controlled tree with the invoking user's credentials.
 		useInvokingIds();
 		enum darling_prefix_state state = darlingClassifyPrefix(prefix);
@@ -1816,6 +1819,11 @@ void setupPrefix()
 		"/var/log"
 	};
 
+	if (getenv("DARLING_LOWER_PATH") != NULL)
+	{
+		createDir(prefix);
+		return;
+	}
 	fprintf(stderr, "Setting up a new Darling prefix at %s\n", prefix);
 
 	// The prefix and everything in it is created by and for the user.

@@ -34,6 +34,9 @@ static const char* const serverEnvAllowlist[] = {
 	// The guest init program; it is started after the server has dropped to
 	// the user's ids, inside the container.
 	"DSERVER_INIT",
+	"DARLING_LOWER_PATH",
+	"DSERVER_INIT_LOG",
+	"APPLEHOST_VERBOSE",
 	// Logging switches; the log goes to the prefix or to standard error.
 	"DSERVER_LOG_LEVEL",
 	"DSERVER_LOG_STDERR",
