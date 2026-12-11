@@ -403,12 +403,28 @@ static bool apple_userland_program(const char* path)
 	{
 		char* slash = strrchr(dir, '/');
 		if (slash == NULL || slash == dir)
-			return false;
+			break;
 		*slash = '\0';
 		snprintf(marker, sizeof(marker), "%s/System/Library/dyld/baked/map.txt", dir);
 		if (access(marker, R_OK) == 0)
 			return true;
 	}
+	// A program outside the root (the container's own files, which Darwin sees under /Volumes/SystemRoot: a CI job's
+	// checkout, a tool Bazel downloaded) runs on the root it was started from, as a Mac runs a program from any
+	// volume on its system's cache. That root is the prefix, where the server's socket is. Without this such a
+	// program got Darling's dyld, which has no cache, and stopped at its first library ("No shared cache present").
+	// (Darling's own programs, iokitd among them, are Darling's, wherever they are started from)
+	const char* sock = getenv("__mldr_sockpath");
+	if (sock == NULL || strncmp(path, INSTALL_PREFIX "/libexec/darling/", sizeof(INSTALL_PREFIX "/libexec/darling/") - 1) == 0)
+		return false;
+	strncpy(dir, sock, sizeof(dir) - 1);
+	dir[sizeof(dir) - 1] = '\0';
+	char* slash = strrchr(dir, '/');
+	if (slash == NULL || slash == dir)
+		return false;
+	*slash = '\0';
+	snprintf(marker, sizeof(marker), "%s/System/Library/dyld/baked/map.txt", dir);
+	return access(marker, R_OK) == 0;
 }
 
 // Its DYLD_ variables are for Apple's dyld, not for Darling's (which loads applehost): out of Darling's dyld's sight,
