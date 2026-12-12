@@ -97,11 +97,12 @@ along with Darling.  If not, see <http://www.gnu.org/licenses/>.
 __attribute__((target("branch-protection=none")))
 static void maybe_disable_ptrauth(void)
 {
-	dserver_system_config_t config;
-
-	if (dserver_rpc_get_system_config(&config, sizeof(config)) != 0 || !config.disable_pointer_authentication)
-		return;
-
+	// juicebox: always. Apple's userland here assumes the keys are off, as on a kernel built without pointer
+	// authentication (Nimbus' default container kernel); its kernel side (applehost) and Darling's libraries are plain
+	// arm64. On a kernel with it (Nimbus' KVM kernel, for a container with virtualization) launchd's first authenticate
+	// of a pointer signed elsewhere failed: SIGILL (ILL_ILLOPN, FEAT_FPAC) before it ran a line. The preference (the
+	// org.darlinghq.security domain, through darling-prefsd) comes too late for launchd, the first process. On a kernel
+	// without pointer authentication the prctl fails, harmlessly.
 	// enabled_keys = 0 -> all four keys disabled for this process and its future threads.
 	prctl(PR_PAC_SET_ENABLED_KEYS,
 	      PR_PAC_APIAKEY | PR_PAC_APIBKEY | PR_PAC_APDAKEY | PR_PAC_APDBKEY,
