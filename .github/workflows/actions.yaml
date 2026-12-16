@@ -1,6 +1,13 @@
 name: Darling CI
 
-on: [push, pull_request]
+# In AttilaTheFun/darling (juicebox's fork) only for upstream's own branch: juicebox builds its arm64 Darling from
+# source in its CI image, and these x86_64 Debian packages, built with Darling's tests (which don't build with
+# juicebox's darlingserver), are nothing it uses.
+on:
+  push:
+    branches: [master]
+  pull_request:
+    branches: [master]
 
 # Supersede in-flight runs for the same branch/PR, but never cancel a build of
 # the default branch -- those runs publish the daily packages.
