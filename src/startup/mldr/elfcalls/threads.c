@@ -170,7 +170,6 @@ void* __darling_thread_create(unsigned long stack_size, unsigned long pth_obj_si
 	sigfillset(&all);
 	pthread_sigmask(SIG_SETMASK, &all, &args.sigmask);
 	int create_error = pthread_create(&nativeLibcThread, &attr, darling_thread_entry, &args);
-	pthread_sigmask(SIG_SETMASK, &args.sigmask, NULL);
 	pthread_attr_destroy(&attr);
 
 	if (create_error != 0) {
@@ -180,13 +179,20 @@ void* __darling_thread_create(unsigned long stack_size, unsigned long pth_obj_si
 			dthread_t dthread = pth;
 			munmap(dthread->freeaddr, dthread->freesize);
 		}
+		pthread_sigmask(SIG_SETMASK, &args.sigmask, NULL);
 		errno = create_error;
 		return NULL;
 	}
 
-	// the new thread clears args.pth (release) once it has copied the arguments
+	// The new thread clears args.pth (release) once it has checked in and copied the arguments. It waits for nothing but the
+	// server's answers to two calls, which need none of this program's threads; should a call fail, it ends the program. It has
+	// every signal blocked until then, so nothing but the end of the program can end it before.
 	while (__atomic_load_n(&args.pth, __ATOMIC_ACQUIRE) != NULL)
 		sched_yield();
+
+	// Only now can this thread be stopped again (darlingserver stops a thread by a signal): a program whose threads have
+	// all stopped has none that darlingserver doesn't know of yet.
+	pthread_sigmask(SIG_SETMASK, &args.sigmask, NULL);
 
 	return pth;
 }
@@ -233,9 +239,10 @@ static void* darling_thread_entry(void* p)
 	dthread->tsd[DTHREAD_TSD_SLOT_MACH_THREAD_SELF] = (void*)(intptr_t)thread_self_port;
 	args.port = thread_self_port;
 
-	pthread_sigmask(SIG_SETMASK, &args.sigmask, NULL);
-
+	// (before this thread can be stopped: its maker waits for this with every signal blocked, and would never stop)
 	__atomic_store_n(&in_args->pth, NULL, __ATOMIC_RELEASE);
+
+	pthread_sigmask(SIG_SETMASK, &args.sigmask, NULL);
 
 	if (setjmp(t_jmpbuf))
 	{
